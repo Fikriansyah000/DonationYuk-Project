@@ -31,38 +31,48 @@ function maskName(name: string, isAnonymous: boolean): string {
 }
 
 export default async function LaporanDonasi() {
-  // Sync PENDING donations to make the report real-time
+  // Sinkronisasi transaksi PENDING dalam 30 menit terakhir secara paralel agar halaman dimuat super cepat.
+  // Ini menghindari pemanggilan API serial ke Midtrans yang menyebabkan delay yang sangat besar.
+  const thirtyMinutesAgo = new Date(Date.now() - 30 * 60 * 1000);
   const pendingDonations = await prisma.donation.findMany({
-    where: { status: "PENDING", donationType: "UANG" },
-    take: 20,
+    where: { 
+      status: "PENDING", 
+      donationType: "UANG",
+      createdAt: { gte: thirtyMinutesAgo }
+    },
+    take: 10,
     orderBy: { createdAt: "desc" },
   });
 
-  for (const d of pendingDonations) {
-    try {
-      const statusResponse = await coreApi.transaction.status(d.orderId);
-      const transactionStatus = statusResponse.transaction_status;
-      const fraudStatus = statusResponse.fraud_status;
+  if (pendingDonations.length > 0) {
+    await Promise.all(
+      pendingDonations.map(async (d) => {
+        try {
+          const statusResponse = await coreApi.transaction.status(d.orderId);
+          const transactionStatus = statusResponse.transaction_status;
+          const fraudStatus = statusResponse.fraud_status;
 
-      let newStatus = d.status;
-      if (transactionStatus === 'capture') {
-          if (fraudStatus === 'challenge') newStatus = 'PENDING';
-          else if (fraudStatus === 'accept') newStatus = 'SUCCESS';
-      } else if (transactionStatus === 'settlement') {
-          newStatus = 'SUCCESS';
-      } else if (transactionStatus === 'cancel' || transactionStatus === 'deny' || transactionStatus === 'expire') {
-          newStatus = 'FAILED';
-      }
+          let newStatus = d.status;
+          if (transactionStatus === 'capture') {
+              if (fraudStatus === 'challenge') newStatus = 'PENDING';
+              else if (fraudStatus === 'accept') newStatus = 'SUCCESS';
+          } else if (transactionStatus === 'settlement') {
+              newStatus = 'SUCCESS';
+          } else if (transactionStatus === 'cancel' || transactionStatus === 'deny' || transactionStatus === 'expire') {
+              newStatus = 'FAILED';
+          }
 
-      if (newStatus !== d.status) {
-        await prisma.donation.update({
-          where: { id: d.id },
-          data: { status: newStatus },
-        });
-      }
-    } catch (e) {
-      // Ignore errors for transactions that might not be created in midtrans yet or failed
-    }
+          if (newStatus !== d.status) {
+            await prisma.donation.update({
+              where: { id: d.id },
+              data: { status: newStatus },
+            });
+          }
+        } catch (e) {
+          // Abaikan error jika transaksi belum dibuat di Midtrans atau gagal
+        }
+      })
+    );
   }
 
   // Fetch real-time data
@@ -183,7 +193,7 @@ export default async function LaporanDonasi() {
                           {d.donationType}
                         </span>
                       </td>
-                      <td className="py-4 px-6 text-sm text-slate-500 max-w-[200px]">
+                      <td className="py-4 px-6 text-sm text-slate-500 max-w-50">
                         {d.message ? (
                           <span className="italic truncate block">&ldquo;{d.message}&rdquo;</span>
                         ) : (

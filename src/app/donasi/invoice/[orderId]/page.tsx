@@ -78,7 +78,7 @@ export default async function InvoicePage({ params }: { params: { orderId: strin
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-amber-50/30 py-12 px-4">
+    <div className="min-h-screen bg-linear-to-br from-emerald-50 via-white to-amber-50/30 py-12 px-4">
       <div className="max-w-2xl mx-auto">
         <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-emerald-100">
           
@@ -86,9 +86,9 @@ export default async function InvoicePage({ params }: { params: { orderId: strin
           <div className="relative overflow-hidden">
             {/* Background gradient */}
             <div className={`px-8 pt-10 pb-12 text-center relative z-10 ${
-              isSuccess ? "bg-gradient-to-br from-emerald-600 via-emerald-700 to-emerald-800" 
-              : isPending ? "bg-gradient-to-br from-amber-500 via-amber-600 to-amber-700" 
-              : "bg-gradient-to-br from-red-500 via-red-600 to-red-700"
+              isSuccess ? "bg-linear-to-br from-emerald-600 via-emerald-700 to-emerald-800" 
+              : isPending ? "bg-linear-to-br from-amber-500 via-amber-600 to-amber-700" 
+              : "bg-linear-to-br from-red-500 via-red-600 to-red-700"
             }`}>
               {/* Geometric mashrabiya pattern overlay */}
               <div className="absolute inset-0 opacity-[0.07]" style={{
@@ -131,16 +131,16 @@ export default async function InvoicePage({ params }: { params: { orderId: strin
             </div>
 
             {/* Decorative border — mashrabiya line */}
-            <div className="h-2 bg-gradient-to-r from-emerald-200 via-amber-300 to-emerald-200" />
+            <div className="h-2 bg-linear-to-r from-emerald-200 via-amber-300 to-emerald-200" />
           </div>
 
           {/* ───── Body ───── */}
           <div className="p-8">
             {/* Ornamental section title */}
             <div className="flex items-center gap-3 mb-6">
-              <div className="h-px flex-1 bg-gradient-to-r from-transparent via-emerald-200 to-transparent" />
+              <div className="h-px flex-1 bg-linear-to-r from-transparent via-emerald-200 to-transparent" />
               <h2 className="text-sm font-bold text-emerald-700 uppercase tracking-widest">Detail Transaksi</h2>
-              <div className="h-px flex-1 bg-gradient-to-r from-transparent via-emerald-200 to-transparent" />
+              <div className="h-px flex-1 bg-linear-to-r from-transparent via-emerald-200 to-transparent" />
             </div>
             
             <div className="space-y-0 mb-8">
@@ -169,7 +169,7 @@ export default async function InvoicePage({ params }: { params: { orderId: strin
               </div>
 
               {/* Total Amount — highlighted */}
-              <div className="flex justify-between items-center py-5 mt-2 px-5 bg-gradient-to-r from-emerald-50 to-amber-50/50 rounded-xl border border-emerald-100">
+              <div className="flex justify-between items-center py-5 mt-2 px-5 bg-linear-to-r from-emerald-50 to-amber-50/50 rounded-xl border border-emerald-100">
                 <span className="text-base font-extrabold text-emerald-800">Total Donasi</span>
                 <span className="text-2xl font-extrabold text-emerald-700">
                   {formatter.format(donation.amount || 0)}
@@ -190,7 +190,7 @@ export default async function InvoicePage({ params }: { params: { orderId: strin
 
             {/* ───── Pesan & Doa Pengurus ───── */}
             <div className="mb-8 relative overflow-hidden">
-              <div className="p-6 bg-gradient-to-br from-emerald-50 via-white to-amber-50/40 rounded-xl border border-emerald-100">
+              <div className="p-6 bg-linear-to-br from-emerald-50 via-white to-amber-50/40 rounded-xl border border-emerald-100">
                 {/* Decorative corner */}
                 <div className="absolute top-2 right-3 text-emerald-200/60">
                   <svg className="w-12 h-12" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -198,7 +198,7 @@ export default async function InvoicePage({ params }: { params: { orderId: strin
 
                 <div className="text-center mb-3">
                   <p className="text-emerald-700 font-bold text-lg mb-1">بسم الله الرحمن الرحيم</p>
-                  <div className="h-px w-16 bg-gradient-to-r from-transparent via-emerald-300 to-transparent mx-auto" />
+                  <div className="h-px w-16 bg-linear-to-r from-transparent via-emerald-300 to-transparent mx-auto" />
                 </div>
                 <p className="text-gray-700 text-sm leading-relaxed text-center italic mb-4">
                   &ldquo;Semoga Allah SWT menerima amal kebaikan Anda dan membalasnya dengan pahala yang berlipat ganda. 
@@ -213,7 +213,7 @@ export default async function InvoicePage({ params }: { params: { orderId: strin
             </div>
 
             {/* ───── Footer mashrabiya border ───── */}
-            <div className="h-1 bg-gradient-to-r from-emerald-200 via-amber-300 to-emerald-200 rounded-full mb-6" />
+            <div className="h-1 bg-linear-to-r from-emerald-200 via-amber-300 to-emerald-200 rounded-full mb-6" />
 
             <div className="flex gap-4">
               <Link 
