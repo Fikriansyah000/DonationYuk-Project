@@ -15,6 +15,7 @@ export default async function Home() {
       donatorName: true,
       amount: true,
       createdAt: true,
+      isAnonymous: true,
     }
   });
 

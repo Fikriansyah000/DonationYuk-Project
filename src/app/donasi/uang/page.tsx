@@ -12,6 +12,8 @@ export default function DonasiUang() {
     phone: "",
     address: "",
     amount: "50000",
+    message: "",
+    isAnonymous: false,
   });
   const [customAmount, setCustomAmount] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -138,6 +140,25 @@ export default function DonasiUang() {
               <div>
                 <label className="text-sm font-medium text-gray-700 block mb-1.5">Alamat</label>
                 <textarea rows={3} value={formData.address} onChange={(e) => setFormData({...formData, address: e.target.value})} className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-brand-500 outline-none" placeholder="Alamat Anda" />
+              </div>
+
+              <div>
+                <label className="text-sm font-medium text-gray-700 block mb-1.5">Pesan / Doa (Opsional)</label>
+                <textarea rows={2} value={formData.message} onChange={(e) => setFormData({...formData, message: e.target.value})} className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-brand-500 outline-none" placeholder="Semoga menjadi amal jariyah..." />
+              </div>
+
+              <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                <input 
+                  type="checkbox" 
+                  id="anonymous" 
+                  checked={formData.isAnonymous}
+                  onChange={(e) => setFormData({...formData, isAnonymous: e.target.checked})}
+                  className="w-5 h-5 rounded border-gray-300 text-brand-600 focus:ring-brand-500 cursor-pointer"
+                />
+                <label htmlFor="anonymous" className="cursor-pointer">
+                  <span className="font-medium text-gray-800">Donasi sebagai Anonim</span>
+                  <p className="text-xs text-gray-500 mt-0.5">Nama Anda tidak akan ditampilkan di laporan donasi publik</p>
+                </label>
               </div>
             </div>
           </div>

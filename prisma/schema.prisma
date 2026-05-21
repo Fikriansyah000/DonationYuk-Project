@@ -15,6 +15,8 @@ model Donation {
   donatorPhone    String?  // Tambahan efisiensi untuk komunikasi
   address         String?  // Konsisten dengan 'alamat'
   amount          Int?     // Konsisten dengan 'biaya'. Tipe Int (Rupiah bulat)
+  message         String?  // Pesan/doa dari donatur
+  isAnonymous     Boolean  @default(false) // Apakah donatur ingin anonim
   
   donationType    String   // ENUM-like: "UANG", "BARANG", "QRIS"
   itemName        String?  // Spesifik untuk donasi barang

@@ -12,7 +12,7 @@ const snap = new Midtrans.Snap({
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { name, email, phone, address, amount } = body;
+    const { name, email, phone, address, amount, message, isAnonymous } = body;
 
     // 1. Buat record di database dengan status PENDING
     const orderId = `DONASI-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
@@ -25,6 +25,8 @@ export async function POST(request: Request) {
         donatorPhone: phone || null,
         address: address || null,
         amount: parseInt(amount),
+        message: message || null,
+        isAnonymous: isAnonymous || false,
         donationType: "UANG",
         status: "PENDING",
       },

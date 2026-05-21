@@ -10,6 +10,7 @@ interface Donation {
   donatorName: string;
   amount: number | null;
   createdAt: Date;
+  isAnonymous: boolean;
 }
 
 export default function HomeContent({ recentDonations, totalDonors }: { recentDonations: Donation[], totalDonors: number }) {
@@ -183,7 +184,17 @@ export default function HomeContent({ recentDonations, totalDonors }: { recentDo
                       className="p-4 flex justify-between items-center hover:bg-gray-50 transition-colors"
                     >
                       <div>
-                        <p className="font-bold text-gray-900">{d.donatorName.replace(/ (\w)/g, ' $1***')}</p>
+                        <p className="font-bold text-gray-900">
+                          {d.isAnonymous ? "Hamba Allah" : (() => {
+                            const words = d.donatorName.trim().split(/\s+/);
+                            if (words.length <= 1) return d.donatorName;
+                            return words.map((w, i) => {
+                              if (i === 0) return w;
+                              if (w.length <= 2) return w[0] + "*";
+                              return w[0] + "*".repeat(w.length - 2) + w[w.length - 1];
+                            }).join(" ");
+                          })()}
+                        </p>
                         <p className="text-xs text-gray-500">{new Date(d.createdAt).toLocaleDateString("id-ID", { day: 'numeric', month: 'short', year: 'numeric' })}</p>
                       </div>
                       <div className="text-right">
