@@ -28,7 +28,7 @@ export async function POST(request: Request) {
     } = body;
 
     // 1. Verifikasi signature untuk keamanan
-    const serverKey = process.env.MIDTRANS_SERVER_KEY || "SB-Mid-server-XYgkjHAq8yV7CHmKWh6PIKc1";
+    const serverKey = process.env.MIDTRANS_SERVER_KEY!;
     const expectedSignature = crypto
       .createHash("sha512")
       .update(order_id + status_code + gross_amount + serverKey)

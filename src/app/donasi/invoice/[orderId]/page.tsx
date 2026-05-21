@@ -5,8 +5,8 @@ import Midtrans from "midtrans-client";
 // Konfigurasi Midtrans Client
 const coreApi = new Midtrans.CoreApi({
   isProduction: false,
-  serverKey: process.env.MIDTRANS_SERVER_KEY || "SB-Mid-server-XYgkjHAq8yV7CHmKWh6PIKc1",
-  clientKey: process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY || "SB-Mid-client-sLi-xaWwMjo_7yGf",
+  serverKey: process.env.MIDTRANS_SERVER_KEY!,
+  clientKey: process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY!,
 });
 
 export default async function InvoicePage({ params }: { params: { orderId: string } }) {

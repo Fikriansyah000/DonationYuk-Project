@@ -43,7 +43,11 @@ export default function PembayaranPage() {
     if (snapLoadedRef.current) return;
     snapLoadedRef.current = true;
 
-    const clientKey = process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY || "SB-Mid-client-sLi-xaWwMjo_7yGf";
+    const clientKey = process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY;
+    if (!clientKey) {
+      console.error("Missing NEXT_PUBLIC_MIDTRANS_CLIENT_KEY");
+      return;
+    }
     const script = document.createElement("script");
     script.src = "https://app.sandbox.midtrans.com/snap/snap.js";
     script.setAttribute("data-client-key", clientKey);
