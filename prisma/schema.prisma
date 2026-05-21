@@ -1,0 +1,54 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Menggantikan dan menyempurnakan tabel `klien` lama
+model Donation {
+  id              String   @id @default(uuid())
+  orderId         String   @unique // Dibuat unik untuk referensi Midtrans
+  donatorName     String   // Konsisten dengan 'nama'
+  donatorEmail    String   // Konsisten dengan 'email'
+  donatorPhone    String?  // Tambahan efisiensi untuk komunikasi
+  address         String?  // Konsisten dengan 'alamat'
+  amount          Int?     // Konsisten dengan 'biaya'. Tipe Int (Rupiah bulat)
+  
+  donationType    String   // ENUM-like: "UANG", "BARANG", "QRIS"
+  itemName        String?  // Spesifik untuk donasi barang
+  itemQuantity    Int?     // Spesifik untuk donasi barang
+  deliveryMethod  String?  // "KIRIM_MANDIRI" atau "JEMPUT_YAYASAN"
+  
+  status          String   @default("PENDING") // Konsisten dgn 'transaction_status': PENDING, SUCCESS, FAILED
+  paymentType     String?  // Menyimpan metode bayar dari Midtrans (cth: bank_transfer, qris, dll)
+  snapToken       String?  // Token Midtrans (opsional, untuk retry)
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// Tabel untuk permohonan bantuan dari halaman Hubungi Kami
+model AidRequest {
+  id          String   @id @default(uuid())
+  name        String
+  email       String
+  date        DateTime // Tanggal kejadian/permohonan
+  city        String   // Subang, Purwakarta, Karawang
+  phone       String
+  message     String   @db.Text // Teks panjang untuk pesan/alamat
+  
+  createdAt   DateTime @default(now())
+}
+
+// (Opsional) Tabel Berita jika ingin dinamis, untuk saat ini bisa statis di komponen,
+// namun disiapkan agar sistem kedepannya siap.
+model News {
+  id          String   @id @default(uuid())
+  title       String
+  category    String
+  description String   @db.Text
+  imageUrl    String
+  createdAt   DateTime @default(now())
+}
