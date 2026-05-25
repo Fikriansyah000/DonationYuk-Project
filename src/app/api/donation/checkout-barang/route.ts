@@ -4,7 +4,17 @@ import { prisma } from "@/lib/prisma";
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { name, email, phone, address, itemName, itemQuantity, deliveryMethod } = body;
+    const { 
+      name, 
+      email, 
+      phone, 
+      address, 
+      itemName, 
+      itemQuantity, 
+      deliveryMethod,
+      message,
+      isAnonymous 
+    } = body;
 
     const orderId = `BARANG-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
 
@@ -19,7 +29,9 @@ export async function POST(request: Request) {
         itemName,
         itemQuantity: parseInt(itemQuantity),
         deliveryMethod,
-        status: "SUCCESS", // Donasi barang langsung tercatat sukses
+        message: message || null,
+        isAnonymous: !!isAnonymous,
+        status: "PENDING", // Donasi barang tercatat PENDING hingga dikonfirmasi admin
       },
     });
 
